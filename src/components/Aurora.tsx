@@ -178,7 +178,9 @@ export default function Aurora(props: {
 
     const mesh = new Mesh(gl, { geometry, program });
 
-    ctn.appendChild(gl.canvas);
+    if (gl.canvas instanceof HTMLCanvasElement) {
+      ctn.appendChild(gl.canvas);
+    }
 
     let animateId = 0;
 
