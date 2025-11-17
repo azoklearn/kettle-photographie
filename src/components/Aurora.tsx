@@ -136,7 +136,9 @@ export default function Aurora(props: {
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.canvas.style.backgroundColor = 'transparent';
+    if (gl.canvas instanceof HTMLCanvasElement) {
+      gl.canvas.style.backgroundColor = 'transparent';
+    }
 
     let program: Program | null = null;
 
@@ -206,7 +208,7 @@ export default function Aurora(props: {
     return () => {
       cancelAnimationFrame(animateId);
       window.removeEventListener('resize', resize);
-      if (ctn && gl.canvas.parentNode === ctn) {
+      if (ctn && gl.canvas instanceof HTMLCanvasElement && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);
       }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
